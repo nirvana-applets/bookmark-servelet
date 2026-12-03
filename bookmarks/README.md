@@ -2,6 +2,8 @@
 
 Servelet id `bookmarks`. A folder-based bookmark store for any applet: namespaces hold folders and bookmarks, and the servelet never reads the snapshot an applet saves. How an applet connects to it and the namespace table are in the [repository README](../README.md).
 
+The host sends every request with the id of the applet that made it (`servelet.Caller`), and every applet that bundles this build shares the database. A namespace belongs to the applet that created it: the others get `404 NAMESPACE_NOT_FOUND` for it and do not see it in `GET /v1/namespaces`. A request with no caller, as from `let-servelet check` and `run`, owns nothing and sees only unowned namespaces besides.
+
 Errors not listed in a route row: `400 INVALID_ID` for a malformed id in the path, `400 INVALID_QUERY` for a bad `revision`, `limit`, `after` or `q`, `500 INTERNAL` for a store failure.
 
 ## Rules for every route
@@ -29,7 +31,7 @@ Errors not listed in a route row: `400 INVALID_ID` for a malformed id in the pat
 | `snapshot` | A JSON object, at most 32 768 bytes when encoded. The servelet stores and returns it unread |
 | `searchText` | At most 4 096 bytes. The client writes what search should match (text, author, title) |
 | `note` | At most 280 code points |
-| Namespaces | 64 |
+| Namespaces | 64 per applet |
 | Folders in a namespace | 200 |
 | Folders on one bookmark | 20 |
 | Bookmarks in a namespace | 50 000 |
@@ -65,13 +67,13 @@ type Page = { bookmarks: Bookmark[]; next: string | null };   // next is the `af
 
 ## Routes
 
-`{ns}` is a namespace id, `{folder}` a folder id and `{item}` an item id. Every route under `/v1/namespaces/{ns}/` except `PUT /v1/namespaces/{ns}` answers `404 NAMESPACE_NOT_FOUND` when the namespace does not exist.
+`{ns}` is a namespace id, `{folder}` a folder id and `{item}` an item id. Every route under `/v1/namespaces/{ns}/` except `PUT /v1/namespaces/{ns}` answers `404 NAMESPACE_NOT_FOUND` when the namespace does not exist or another applet owns it. A write to an unowned namespace makes it the caller's.
 
 | Method and path | Body or query | Success | Errors |
 | --- | --- | --- | --- |
 | `GET /health` | | `200 { "ready": true }` | |
-| `GET /v1/namespaces` | | `200 { "namespaces": Namespace[] }`, by id | |
-| `PUT /v1/namespaces/{ns}` | `{ "label": string }` | `201 Namespace` when created; `200 Namespace` when it exists (the label is updated when it differs) | `400 INVALID_ID`, `400 INVALID_BODY`, `409 NAMESPACE_LIMIT` |
+| `GET /v1/namespaces` | | `200 { "namespaces": Namespace[] }`, by id: the caller's and the unowned ones | |
+| `PUT /v1/namespaces/{ns}` | `{ "label": string }` | `201 Namespace` when created, owned by the caller; `200 Namespace` when it exists (the label is updated when it differs, and an unowned namespace becomes the caller's) | `400 INVALID_ID`, `400 INVALID_BODY`, `409 NAMESPACE_TAKEN` (another applet owns it), `409 NAMESPACE_LIMIT` |
 | `GET /v1/namespaces/{ns}` | | `200 Library`: everything a screen needs to draw the folder rail in one request | `404 NAMESPACE_NOT_FOUND` |
 | `DELETE /v1/namespaces/{ns}` | `?revision=<n>` | `204`; the namespace, its folders, bookmarks and memberships are gone | `409 REVISION_CONFLICT` |
 | `POST /v1/namespaces/{ns}/folders` | `{ "id", "name", "color"? }` | `201 Folder`, placed last; `200 Folder` when the id exists with the same name | `400 INVALID_NAME`, `409 FOLDER_NAME_TAKEN`, `409 FOLDER_ID_TAKEN` (same id, other name), `409 FOLDER_LIMIT` |
@@ -87,7 +89,7 @@ type Page = { bookmarks: Bookmark[]; next: string | null };   // next is the `af
 | `DELETE /v1/namespaces/{ns}/bookmarks/{item}` | `?revision=<n>` | `204` | `404 BOOKMARK_NOT_FOUND`, `409 REVISION_CONFLICT` |
 | `POST /v1/namespaces/{ns}/bookmarks/batch` | `{ "itemIds": string[], "addFolderIds"?: string[], "removeFolderIds"?: string[], "remove"?: boolean }` | `200 { "changed": number }`. With `remove: true` the bookmarks are deleted and the folder fields must be absent. Unknown item ids are skipped. One transaction | `400 INVALID_BODY`, `404 FOLDER_NOT_FOUND`, `409 MEMBERSHIP_LIMIT` |
 
-Any other method or path answers `404 NOT_FOUND`.
+Any other method or path answers `404 NOT_FOUND`. The host also sends `ERASE` (applets cannot) when the user clears or removes an applet; the servelet then deletes every namespace that applet owns (`servelet.OnErase`).
 
 ### Saving
 
@@ -118,6 +120,7 @@ Any other method or path answers `404 NOT_FOUND`.
 | Step | Change |
 | --- | --- |
 | 1 | Tables `namespaces`, `folders`, `bookmarks`, `memberships` and their indexes, as below |
+| 2 | `namespaces.owner TEXT` (the owning applet id; NULL until an applet claims it) and index `namespaces_by_owner` |
 
 ```sql
 CREATE TABLE namespaces (
@@ -175,4 +178,4 @@ CREATE INDEX memberships_by_folder ON memberships (namespace_id, folder_id, item
 
 - Website data, sign-in, network calls, files, background work. The applet reads the website and writes snapshots.
 - Chats, AI settings, keys, detection results, export files. Those are the applet's.
-- Sub-folders, sharing between people, sync between devices. The namespace revision is there so a later `changes since` route can be added without a schema rewrite.
+- Sub-folders, sharing between people or between applets, sync between devices. The namespace revision is there so a later `changes since` route can be added without a schema rewrite.

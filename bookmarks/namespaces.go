@@ -4,6 +4,8 @@ import (
 	"database/sql"
 	"errors"
 	"net/http"
+
+	"github.com/nirvanacp/let/go/servelet"
 )
 
 func scanNamespace(row interface{ Scan(...any) error }) (Namespace, error) {
@@ -14,9 +16,11 @@ func scanNamespace(row interface{ Scan(...any) error }) (Namespace, error) {
 
 const namespaceColumns = `id, label, revision, created_at_ms, updated_at_ms`
 
+// listNamespaces lists the caller's namespaces and those no applet owns yet.
 func listNamespaces(w http.ResponseWriter, r *http.Request) {
+	caller := servelet.Caller(r)
 	run(w, func(tx *sql.Tx) (int, any, error) {
-		rows, err := tx.Query(`SELECT ` + namespaceColumns + ` FROM namespaces ORDER BY id`)
+		rows, err := tx.Query(`SELECT `+namespaceColumns+` FROM namespaces WHERE owner IS NULL OR owner = ? ORDER BY id`, caller)
 		if err != nil {
 			return 0, nil, err
 		}
@@ -33,8 +37,11 @@ func listNamespaces(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// putNamespace creates a namespace, or returns the existing one with its label brought up to date.
+// putNamespace creates a namespace for the caller, or returns the caller's existing one with its
+// label brought up to date. A namespace no applet owns yet becomes the caller's; one another
+// applet owns is refused.
 func putNamespace(w http.ResponseWriter, r *http.Request) {
+	caller := servelet.Caller(r)
 	ns := r.PathValue("ns")
 	if err := checkNamespaceID(ns); err != nil {
 		fail(w, err)
@@ -54,8 +61,17 @@ func putNamespace(w http.ResponseWriter, r *http.Request) {
 	}
 	run(w, func(tx *sql.Tx) (int, any, error) {
 		at := now()
+		owner, err := namespaceOwner(tx, ns)
+		if err == nil && owner.Valid && owner.String != caller {
+			return 0, nil, conflict("NAMESPACE_TAKEN", "Another applet uses namespace "+ns)
+		}
 		existing, err := scanNamespace(tx.QueryRow(`SELECT `+namespaceColumns+` FROM namespaces WHERE id = ?`, ns))
 		if err == nil {
+			if !owner.Valid {
+				if err := claim(tx, ns, caller); err != nil {
+					return 0, nil, err
+				}
+			}
 			if existing.Label != label {
 				if _, err := tx.Exec(`UPDATE namespaces SET label = ?, revision = revision + 1, updated_at_ms = ? WHERE id = ?`, label, at, ns); err != nil {
 					return 0, nil, err
@@ -68,13 +84,13 @@ func putNamespace(w http.ResponseWriter, r *http.Request) {
 			return 0, nil, err
 		}
 		var count int
-		if err := tx.QueryRow(`SELECT COUNT(*) FROM namespaces`).Scan(&count); err != nil {
+		if err := tx.QueryRow(`SELECT COUNT(*) FROM namespaces WHERE COALESCE(owner, '') = ?`, caller).Scan(&count); err != nil {
 			return 0, nil, err
 		}
 		if count >= maxNamespaces {
-			return 0, nil, conflict("NAMESPACE_LIMIT", "There are 64 namespaces already")
+			return 0, nil, conflict("NAMESPACE_LIMIT", "This applet has 64 namespaces already")
 		}
-		if _, err := tx.Exec(`INSERT INTO namespaces (id, label, revision, created_at_ms, updated_at_ms) VALUES (?, ?, 1, ?, ?)`, ns, label, at, at); err != nil {
+		if _, err := tx.Exec(`INSERT INTO namespaces (id, label, revision, created_at_ms, updated_at_ms, owner) VALUES (?, ?, 1, ?, ?, ?)`, ns, label, at, at, ownerValue(caller)); err != nil {
 			return 0, nil, err
 		}
 		return http.StatusCreated, Namespace{ID: ns, Label: label, Revision: 1, CreatedAtMs: at, UpdatedAtMs: at}, nil

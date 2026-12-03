@@ -16,7 +16,9 @@ The routes, record shapes, limits and schema are in [bookmarks/README.md](bookma
 3. Pick one **namespace** id for the applet and send every request under `/v1/namespaces/<namespace>/`.
 4. In CI, pass `servelets-repository: nirvana-applets/bookmark-servelet`, `servelets-ref: <full commit sha>` and `go-version: <exact version>` to the `applet-check` and `applet-release` workflows.
 
-A local servelet's database belongs to the applet that installed it (one file per applet and service id). Two applets on one phone therefore do not see each other's bookmarks today. The namespace is still part of every path, so that one codebase serves every applet, one applet can hold several libraries (X keeps one per signed-in account), and the same contract can later run as one remote service that holds every applet's data side by side.
+Every applet on a phone that bundles the same build of this servelet shares one running copy and one database: the host keys both by the servelet id and the module's sha256. The host sends each request with the id of the applet that made it, which an applet cannot set, and the servelet records that applet as the **owner** of each namespace it creates. An applet sees and changes only its own namespaces: another applet's namespace answers `404 NAMESPACE_NOT_FOUND`, and `PUT` of its id answers `409 NAMESPACE_TAKEN`. A namespace created before owners were recorded belongs to nobody until the first applet that writes to it claims it. Clearing or removing an applet deletes only the namespaces it owns; the database itself goes when no installed applet bundles the servelet any more.
+
+A different build is a different servelet: two applets that bundle different sha256 builds of `bookmarks` each get their own database, and an applet that updates to a new build ahead of the others keeps its data only when it was the last applet on the old one. Ship the same commit (`servelets-ref`) in every applet that uses it.
 
 ## Namespaces
 
@@ -28,4 +30,4 @@ A namespace is one library: its folders, its bookmarks and nothing else. Nothing
 | Hacker News | `hn` | `Hacker News` |
 | A later applet | Its own prefix, for example `reddit` or `reddit:<user>` | Its name |
 
-To add an applet: choose a prefix nobody uses, add a row above, and call `PUT /v1/namespaces/<id>` once before the first request. No servelet change is needed, because the servelet never reads a snapshot.
+To add an applet: choose a prefix nobody uses, add a row above, and call `PUT /v1/namespaces/<id>` once before the first request. A prefix another applet already owns answers `409 NAMESPACE_TAKEN`. No servelet change is needed, because the servelet never reads a snapshot.

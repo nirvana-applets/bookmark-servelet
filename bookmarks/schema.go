@@ -50,3 +50,11 @@ CREATE TABLE memberships (
 ) STRICT;
 CREATE INDEX memberships_by_folder ON memberships (namespace_id, folder_id, item_id);
 `
+
+// schemaV2 records the applet that owns each namespace: the caller the host names, since every
+// applet that bundles this servelet shares its database. NULL is a namespace from before, which
+// the first applet that writes to it claims.
+const schemaV2 = `
+ALTER TABLE namespaces ADD COLUMN owner TEXT;
+CREATE INDEX namespaces_by_owner ON namespaces (owner);
+`

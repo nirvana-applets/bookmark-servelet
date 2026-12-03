@@ -11,9 +11,10 @@ func init() {
 	if _, err := servelet.DB().Exec("PRAGMA foreign_keys = ON"); err != nil {
 		panic(err)
 	}
-	if err := servelet.Migrate(schemaV1); err != nil {
+	if err := servelet.Migrate(schemaV1, schemaV2); err != nil {
 		panic(err)
 	}
+	servelet.OnErase(eraseOwner)
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
 		servelet.JSON(w, http.StatusOK, map[string]bool{"ready": true})

@@ -173,24 +173,70 @@ func run(w http.ResponseWriter, work func(tx *sql.Tx) (int, any, error)) {
 	servelet.JSON(w, status, value)
 }
 
-// withNamespace runs work for an existing namespace named by the path.
+// withNamespace runs work for an existing namespace named by the path that the caller may use:
+// one it owns, or one from before owners were recorded, which a write claims for the caller.
+// Another applet's namespace answers as if it did not exist.
 func withNamespace(w http.ResponseWriter, r *http.Request, work func(tx *sql.Tx, ns string) (int, any, error)) {
 	ns := r.PathValue("ns")
 	if err := checkNamespaceID(ns); err != nil {
 		fail(w, err)
 		return
 	}
+	caller := servelet.Caller(r)
 	run(w, func(tx *sql.Tx) (int, any, error) {
-		var one int
-		err := tx.QueryRow(`SELECT 1 FROM namespaces WHERE id = ?`, ns).Scan(&one)
-		if errors.Is(err, sql.ErrNoRows) {
+		owner, err := namespaceOwner(tx, ns)
+		if errors.Is(err, sql.ErrNoRows) || (err == nil && owner.Valid && owner.String != caller) {
 			return 0, nil, missing("NAMESPACE_NOT_FOUND", "No namespace "+ns)
 		}
 		if err != nil {
 			return 0, nil, err
 		}
+		if !owner.Valid && r.Method != http.MethodGet {
+			if err := claim(tx, ns, caller); err != nil {
+				return 0, nil, err
+			}
+		}
 		return work(tx, ns)
 	})
+}
+
+// namespaceOwner reads the applet that owns the namespace; NULL when none does yet.
+func namespaceOwner(tx *sql.Tx, ns string) (sql.NullString, error) {
+	var owner sql.NullString
+	err := tx.QueryRow(`SELECT owner FROM namespaces WHERE id = ?`, ns).Scan(&owner)
+	return owner, err
+}
+
+// claim makes the caller the owner of a namespace that has none. A request without a caller,
+// as from the computer-side runner, claims nothing.
+func claim(tx *sql.Tx, ns, caller string) error {
+	if caller == "" {
+		return nil
+	}
+	_, err := tx.Exec(`UPDATE namespaces SET owner = ? WHERE id = ? AND owner IS NULL`, caller, ns)
+	return err
+}
+
+// ownerValue is the owner column for a new namespace: the caller, or NULL without one.
+func ownerValue(caller string) any {
+	if caller == "" {
+		return nil
+	}
+	return caller
+}
+
+// eraseOwner deletes every namespace of one applet and, through the foreign keys, everything in
+// them. The host calls it when the user clears or removes that applet.
+func eraseOwner(caller string) error {
+	tx, err := servelet.DB().Begin()
+	if err != nil {
+		return err
+	}
+	if _, err := tx.Exec(`DELETE FROM namespaces WHERE owner = ?`, caller); err != nil {
+		_ = tx.Rollback()
+		return err
+	}
+	return tx.Commit()
 }
 
 // touch raises the namespace revision; every write calls it once.
