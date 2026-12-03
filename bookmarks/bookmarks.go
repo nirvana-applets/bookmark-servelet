@@ -403,6 +403,9 @@ func listBookmarks(w http.ResponseWriter, r *http.Request) {
 				return 0, nil, err
 			}
 			cost := len(b.Snapshot) + len(b.URL) + len(b.Note) + 256
+			for _, id := range b.FolderIDs {
+				cost += len(id) + 3
+			}
 			if len(page.Bookmarks) == limit || (len(page.Bookmarks) > 0 && size+cost > maxPageBytes) {
 				more = true
 				break
