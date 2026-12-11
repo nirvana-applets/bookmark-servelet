@@ -6,7 +6,7 @@ The routes, record shapes, limits and schema are in [bookmarks/README.md](bookma
 
 ## How an applet uses it
 
-1. Check this repository out as the applet's servelets directory. The tools look in one directory only: the one `--servelets` or `LET_SERVELETS_DIR` names, otherwise the nearest ancestor directory named `servelets/`. An applet that uses this servelet therefore has no `servelets/` directory of its own.
+1. Check this repository out as the applet's servelets directory. The tools look in one directory only: the one `--servelets` or `HACKLET_SERVELETS_DIR` names, otherwise the nearest ancestor directory named `servelets/`. An applet that uses this servelet therefore has no `servelets/` directory of its own.
 2. Point the applet's service config at it:
 
    ```json
