@@ -2,7 +2,7 @@
 
 Servelet id `bookmarks`. A folder-based bookmark store for any applet: namespaces hold folders and bookmarks, and the servelet never reads the snapshot an applet saves. How an applet connects to it and the namespace table are in the [repository README](../README.md).
 
-The host sends every request with the id of the applet that made it (`servelet.Caller`), and every applet that bundles this build shares the database. A namespace belongs to the applet that created it: the others get `404 NAMESPACE_NOT_FOUND` for it and do not see it in `GET /v1/namespaces`. A request with no caller, as from `let-servelet check` and `run`, owns nothing and sees only unowned namespaces besides.
+The host sends every request with the id of the applet that made it (`servelet.Caller`), and every applet that bundles this build shares the database. A namespace belongs to the applet that created it: the others get `404 NAMESPACE_NOT_FOUND` for it and do not see it in `GET /v1/namespaces`. A request with no caller, as from `hacklet servelet check` and `run`, owns nothing and sees only unowned namespaces besides.
 
 Errors not listed in a route row: `400 INVALID_ID` for a malformed id in the path, `400 INVALID_QUERY` for a bad `revision`, `limit`, `after` or `q`, `500 INTERNAL` for a store failure.
 

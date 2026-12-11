@@ -2,11 +2,11 @@
 
 This repository is a servelets directory. It holds one servelet, `bookmarks/`: a folder-based bookmark store that any applet can use. Servelet code for anything other than bookmarks belongs in the repository of the applet that needs it, not here.
 
-The routes, record shapes, limits and schema are in [bookmarks/README.md](bookmarks/README.md). Check it with `npx let-servelet check bookmarks`. The build plan was [.specs/plan-bookmarks-servelet.md](.specs/plan-bookmarks-servelet.md).
+The routes, record shapes, limits and schema are in [bookmarks/README.md](bookmarks/README.md). Check it with `npx hacklet servelet check bookmarks`. The build plan was [.specs/plan-bookmarks-servelet.md](.specs/plan-bookmarks-servelet.md).
 
 ## How an applet uses it
 
-1. Check this repository out as the applet's servelets directory. The tools look in one directory only: the one `--servelets` or `LET_SERVELETS_DIR` names, otherwise the nearest ancestor directory named `servelets/`. An applet that uses this servelet therefore has no `servelets/` directory of its own.
+1. Check this repository out as the applet's servelets directory. The tools look in one directory only: the one `--servelets` or `HACKLET_SERVELETS_DIR` names, otherwise the nearest ancestor directory named `servelets/`. An applet that uses this servelet therefore has no `servelets/` directory of its own.
 2. Point the applet's service config at it:
 
    ```json
@@ -26,7 +26,7 @@ A namespace is one library: its folders, its bookmarks and nothing else. Nothing
 
 | Applet | Namespace id | Label |
 | --- | --- | --- |
-| X | `x:<handle in lower case>`, for example `x:genesis` | `X (@Genesis)` |
+| X | `x:<handle in lower case>`, for example `x:hacklet` | `X (@Hacklet)` |
 | Hacker News | `hn` | `Hacker News` |
 | A later applet | Its own prefix, for example `reddit` or `reddit:<user>` | Its name |
 

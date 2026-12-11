@@ -11,7 +11,7 @@
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis",
+    "path": "/v1/namespaces/x:hacklet",
     "expectStatus": 404
   },
   {
@@ -24,7 +24,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis",
+    "path": "/v1/namespaces/x:hacklet",
     "expectStatus": 400,
     "body": {
       "label": ""
@@ -32,7 +32,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis",
+    "path": "/v1/namespaces/x:hacklet",
     "expectStatus": 400,
     "body": {
       "label": "X",
@@ -41,18 +41,18 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis",
+    "path": "/v1/namespaces/x:hacklet",
     "expectStatus": 201,
     "body": {
-      "label": "X (@Genesis)"
+      "label": "X (@Hacklet)"
     }
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis",
+    "path": "/v1/namespaces/x:hacklet",
     "expectStatus": 200,
     "body": {
-      "label": "X (@Genesis)"
+      "label": "X (@Hacklet)"
     }
   },
   {
@@ -65,12 +65,12 @@
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis",
+    "path": "/v1/namespaces/x:hacklet",
     "expectStatus": 200
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folders",
+    "path": "/v1/namespaces/x:hacklet/folders",
     "expectStatus": 201,
     "body": {
       "id": "f1",
@@ -80,7 +80,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folders",
+    "path": "/v1/namespaces/x:hacklet/folders",
     "expectStatus": 200,
     "body": {
       "id": "f1",
@@ -89,7 +89,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folders",
+    "path": "/v1/namespaces/x:hacklet/folders",
     "expectStatus": 409,
     "body": {
       "id": "f2",
@@ -98,7 +98,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folders",
+    "path": "/v1/namespaces/x:hacklet/folders",
     "expectStatus": 409,
     "body": {
       "id": "f1",
@@ -107,7 +107,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folders",
+    "path": "/v1/namespaces/x:hacklet/folders",
     "expectStatus": 400,
     "body": {
       "id": "f3",
@@ -116,7 +116,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folders",
+    "path": "/v1/namespaces/x:hacklet/folders",
     "expectStatus": 400,
     "body": {
       "id": "f3",
@@ -126,7 +126,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folders",
+    "path": "/v1/namespaces/x:hacklet/folders",
     "expectStatus": 400,
     "body": {
       "id": "-bad",
@@ -135,7 +135,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folders",
+    "path": "/v1/namespaces/x:hacklet/folders",
     "expectStatus": 201,
     "body": {
       "id": "f2",
@@ -144,7 +144,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folders",
+    "path": "/v1/namespaces/x:hacklet/folders",
     "expectStatus": 201,
     "body": {
       "id": "f3",
@@ -153,7 +153,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/folders/f2",
+    "path": "/v1/namespaces/x:hacklet/folders/f2",
     "expectStatus": 200,
     "body": {
       "name": "Reading list",
@@ -163,7 +163,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/folders/f2",
+    "path": "/v1/namespaces/x:hacklet/folders/f2",
     "expectStatus": 409,
     "body": {
       "name": "Reading list",
@@ -173,7 +173,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/folders/f2",
+    "path": "/v1/namespaces/x:hacklet/folders/f2",
     "expectStatus": 409,
     "body": {
       "name": "semis",
@@ -183,7 +183,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/folders/f2",
+    "path": "/v1/namespaces/x:hacklet/folders/f2",
     "expectStatus": 400,
     "body": {
       "name": "x",
@@ -192,7 +192,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/folders/nope",
+    "path": "/v1/namespaces/x:hacklet/folders/nope",
     "expectStatus": 404,
     "body": {
       "name": "x",
@@ -202,7 +202,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folder-order",
+    "path": "/v1/namespaces/x:hacklet/folder-order",
     "expectStatus": 400,
     "body": {
       "folderIds": [
@@ -213,7 +213,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folder-order",
+    "path": "/v1/namespaces/x:hacklet/folder-order",
     "expectStatus": 400,
     "body": {
       "folderIds": [
@@ -225,7 +225,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/folder-order",
+    "path": "/v1/namespaces/x:hacklet/folder-order",
     "expectStatus": 200,
     "body": {
       "folderIds": [
@@ -237,7 +237,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100",
     "expectStatus": 201,
     "body": {
       "url": "https://x.com/a/status/100",
@@ -256,7 +256,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100",
     "expectStatus": 200,
     "body": {
       "url": "https://x.com/a/status/100",
@@ -271,7 +271,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/101",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/101",
     "expectStatus": 201,
     "body": {
       "url": "https://x.com/a/status/101",
@@ -290,7 +290,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/102",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/102",
     "expectStatus": 201,
     "body": {
       "url": "https://x.com/a/status/102",
@@ -305,7 +305,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/103",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/103",
     "expectStatus": 400,
     "body": {
       "url": "https://x.com/a",
@@ -316,7 +316,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/103",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/103",
     "expectStatus": 400,
     "body": {
       "url": "https://x.com/a",
@@ -329,7 +329,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/103",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/103",
     "expectStatus": 400,
     "body": {
       "url": "http://x.com/a",
@@ -344,7 +344,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/103",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/103",
     "expectStatus": 400,
     "body": {
       "url": "https://x.com/a",
@@ -358,7 +358,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/103",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/103",
     "expectStatus": 400,
     "body": {
       "url": "https://x.com/a/status/103",
@@ -374,7 +374,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/103",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/103",
     "expectStatus": 404,
     "body": {
       "url": "https://x.com/a/status/103",
@@ -392,7 +392,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/103",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/103",
     "expectStatus": 404,
     "body": {
       "url": "https://x.com/a/status/103",
@@ -407,7 +407,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/103",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/103",
     "expectStatus": 400,
     "body": {
       "url": "https://x.com/a",
@@ -420,7 +420,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100",
     "expectStatus": 200,
     "body": {
       "url": "https://x.com/a/status/100",
@@ -435,7 +435,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100",
     "expectStatus": 409,
     "body": {
       "url": "https://x.com/a/status/100",
@@ -450,17 +450,17 @@
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100",
     "expectStatus": 200
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks/nope",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/nope",
     "expectStatus": 404
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100/folders",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100/folders",
     "expectStatus": 200,
     "body": {
       "folderIds": [
@@ -472,7 +472,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100/folders",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100/folders",
     "expectStatus": 409,
     "body": {
       "folderIds": [],
@@ -481,7 +481,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100/folders",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100/folders",
     "expectStatus": 404,
     "body": {
       "folderIds": [
@@ -492,7 +492,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100/folders",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100/folders",
     "expectStatus": 400,
     "body": {
       "revision": 3
@@ -500,7 +500,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100/note",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100/note",
     "expectStatus": 200,
     "body": {
       "note": "Ask about this",
@@ -509,7 +509,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100/note",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100/note",
     "expectStatus": 400,
     "body": {
       "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
@@ -518,7 +518,7 @@
   },
   {
     "method": "PUT",
-    "path": "/v1/namespaces/x:genesis/bookmarks/100/note",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/100/note",
     "expectStatus": 409,
     "body": {
       "note": "x",
@@ -527,77 +527,77 @@
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks",
+    "path": "/v1/namespaces/x:hacklet/bookmarks",
     "expectStatus": 200
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?folder=unfiled",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?folder=unfiled",
     "expectStatus": 200
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?folder=f1&limit=1",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?folder=f1&limit=1",
     "expectStatus": 200
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?folder=nope",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?folder=nope",
     "expectStatus": 404
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?folder=bad%20id",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?folder=bad%20id",
     "expectStatus": 400
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?q=chip",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?q=chip",
     "expectStatus": 200
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?q=50%25_off",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?q=50%25_off",
     "expectStatus": 200
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?q=",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?q=",
     "expectStatus": 400
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?limit=0",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?limit=0",
     "expectStatus": 400
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?limit=101",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?limit=101",
     "expectStatus": 400
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?after=garbage",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?after=garbage",
     "expectStatus": 400
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?after=1000:101",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?after=1000:101",
     "expectStatus": 200
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmark-ids",
+    "path": "/v1/namespaces/x:hacklet/bookmark-ids",
     "expectStatus": 200
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmark-ids?limit=1&after=100",
+    "path": "/v1/namespaces/x:hacklet/bookmark-ids?limit=1&after=100",
     "expectStatus": 200
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmark-ids?limit=2001",
+    "path": "/v1/namespaces/x:hacklet/bookmark-ids?limit=2001",
     "expectStatus": 400
   },
   {
@@ -630,7 +630,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/bookmarks/batch",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/batch",
     "expectStatus": 200,
     "body": {
       "itemIds": [
@@ -646,7 +646,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/bookmarks/batch",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/batch",
     "expectStatus": 200,
     "body": {
       "itemIds": [
@@ -659,7 +659,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/bookmarks/batch",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/batch",
     "expectStatus": 400,
     "body": {
       "itemIds": [
@@ -673,7 +673,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/bookmarks/batch",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/batch",
     "expectStatus": 400,
     "body": {
       "itemIds": [
@@ -683,7 +683,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/bookmarks/batch",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/batch",
     "expectStatus": 400,
     "body": {
       "itemIds": [],
@@ -692,7 +692,7 @@
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/bookmarks/batch",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/batch",
     "expectStatus": 404,
     "body": {
       "itemIds": [
@@ -705,52 +705,52 @@
   },
   {
     "method": "DELETE",
-    "path": "/v1/namespaces/x:genesis/folders/f3",
+    "path": "/v1/namespaces/x:hacklet/folders/f3",
     "expectStatus": 400
   },
   {
     "method": "DELETE",
-    "path": "/v1/namespaces/x:genesis/folders/f3?revision=9",
+    "path": "/v1/namespaces/x:hacklet/folders/f3?revision=9",
     "expectStatus": 409
   },
   {
     "method": "DELETE",
-    "path": "/v1/namespaces/x:genesis/folders/f3?revision=1",
+    "path": "/v1/namespaces/x:hacklet/folders/f3?revision=1",
     "expectStatus": 204
   },
   {
     "method": "DELETE",
-    "path": "/v1/namespaces/x:genesis/folders/f3?revision=1",
+    "path": "/v1/namespaces/x:hacklet/folders/f3?revision=1",
     "expectStatus": 404
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks/101",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/101",
     "expectStatus": 200
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks?folder=unfiled",
+    "path": "/v1/namespaces/x:hacklet/bookmarks?folder=unfiled",
     "expectStatus": 200
   },
   {
     "method": "DELETE",
-    "path": "/v1/namespaces/x:genesis/bookmarks/102?revision=9",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/102?revision=9",
     "expectStatus": 409
   },
   {
     "method": "DELETE",
-    "path": "/v1/namespaces/x:genesis/bookmarks/102?revision=2",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/102?revision=2",
     "expectStatus": 204
   },
   {
     "method": "DELETE",
-    "path": "/v1/namespaces/x:genesis/bookmarks/102?revision=2",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/102?revision=2",
     "expectStatus": 404
   },
   {
     "method": "POST",
-    "path": "/v1/namespaces/x:genesis/bookmarks/batch",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/batch",
     "expectStatus": 200,
     "body": {
       "itemIds": [
@@ -761,7 +761,7 @@
   },
   {
     "method": "GET",
-    "path": "/v1/namespaces/x:genesis/bookmarks/101",
+    "path": "/v1/namespaces/x:hacklet/bookmarks/101",
     "expectStatus": 404
   },
   {
@@ -771,7 +771,7 @@
   },
   {
     "method": "PATCH",
-    "path": "/v1/namespaces/x:genesis",
+    "path": "/v1/namespaces/x:hacklet",
     "expectStatus": 404
   },
   {
