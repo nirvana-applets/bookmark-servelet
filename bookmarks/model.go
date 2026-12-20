@@ -13,7 +13,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/nirvanacp/hacklet/go/servelet"
+	"github.com/nirvanacp/moksha/go/servelet"
 )
 
 // Namespace is one library: its folders and bookmarks.
