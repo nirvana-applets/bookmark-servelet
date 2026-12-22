@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/nirvanacp/hacklet/go/servelet"
+	"github.com/nirvanacp/moksha/go/servelet"
 )
 
 func scanNamespace(row interface{ Scan(...any) error }) (Namespace, error) {
