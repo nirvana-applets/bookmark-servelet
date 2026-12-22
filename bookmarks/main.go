@@ -3,7 +3,7 @@ package main
 import (
 	"net/http"
 
-	"github.com/nirvanacp/hacklet/go/servelet"
+	"github.com/nirvanacp/moksha/sdk/servelet/go"
 )
 
 func init() {
