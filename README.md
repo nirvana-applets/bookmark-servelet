@@ -2,7 +2,7 @@
 
 This repository is a servelets directory. It holds one servelet, `bookmarks/`: a folder-based bookmark store that any applet can use. Servelet code for anything other than bookmarks belongs in the repository of the applet that needs it, not here.
 
-The routes, record shapes, limits and schema are in [bookmarks/README.md](bookmarks/README.md). Check it with `node "$MOKSHA_HOME/cli/bin/moksha.mjs" servelet check bookmarks`. The build plan was [.specs/plan-bookmarks-servelet.md](.specs/plan-bookmarks-servelet.md).
+The routes, record shapes, limits and schema are in [bookmarks/README.md](bookmarks/README.md). Check it with `node "$MOKSHA_HOME/cli/moksha/bin/moksha.mjs" servelet check bookmarks`. The build plan was [.specs/plan-bookmarks-servelet.md](.specs/plan-bookmarks-servelet.md).
 
 ## How an applet uses it
 
